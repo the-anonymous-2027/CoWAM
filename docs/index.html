@@ -37,6 +37,7 @@
 <!-- ═════════════ PAPER HEADER ═════════════ -->
 <header id="paper" class="paper">
   <canvas id="tiles" aria-hidden="true"></canvas>
+  <div class="paper-layout">
   <div class="paper-inner">
     <p class="eyebrow">Multi-Robot Coordination · Cooperative Manipulation · World Action Models</p>
     <h1 class="title">
@@ -53,6 +54,11 @@
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M8 4H5v16h3M16 4h3v16h-3M9 12h6"/></svg>BibTeX</a>
     </div>
   </div>
+  <div class="workcell" role="img" aria-label="Four-arm illustration: two robots load a carrot and a tomato, then the other two carry the pot to the burner."></div>
+  </div>
+  <button type="button" id="motionToggle" hidden aria-controls="tiles" aria-label="Pause animation">
+    <img alt="" width="17" height="17">
+  </button>
   <a class="paper-down" href="#highlights" aria-label="Continue"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
 </header>
 
@@ -74,7 +80,7 @@
 
 <!-- ═════════════ ABSTRACT ═════════════ -->
 <section id="abstract" class="section">
-  <div class="wrap narrow">
+  <div class="wrap">
     <p class="kicker" data-reveal>Abstract</p>
     <p class="abstract" data-reveal>World Action Models (WAMs) augment robot policies with action-conditioned predicted futures, but a plausible future alone does not justify changing the joint action that a multi-arm policy would execute. We present <b>CoWAM</b>, a selective intervention layer that expresses synchronization, role compatibility, and collision convergence as <em>coordination contracts</em>. Each contract combines typed admissibility checks with event-conditioned verification and calibrated intervention gates. CoWAM preserves the nominal action unless an alternative satisfies every active obligation and provides a clear, low-risk improvement; when the nominal action is also inadmissible, it invokes a predefined abstention fallback. All selectors share identical candidate pools and commit before outcome labeling, separating selection from proposal quality. Across eight simulated bimanual tasks, CoWAM improves coordination-valid selection by 16.7 percentage points over contracts alone and raises closed-loop success by 9.6 points over the strongest selective baseline, with harmful interventions below 1%. It also attains the highest closed-loop success against four recent verification and guidance methods, outperforms Selective Control by 11.9 and 11.0 points on dual- and four-arm physical tasks (1,040 trials), and reduces non-beneficial overrides under delay in three- and four-arm simulation. These results establish coordination contracts as an effective interface for conservative policy intervention with predicted futures.</p>
   </div>
@@ -111,7 +117,7 @@
 
     <figure class="fig-card mt" data-reveal>
       <div class="fig-stage light" data-zoom data-caption="CoWAM overview and method framework: frozen multi-arm proposer and WAM produce a shared world-action candidate pool evaluated by typed coordination contracts, event-conditioned ensemble verification, and an all-must-pass selective intervention gate.">
-        <img src="static/images/fig_method_overview.png" alt="CoWAM overview and method framework" loading="lazy">
+        <img src="static/images/fig_method_overview.png" width="3528" height="2176" alt="CoWAM architecture: shared candidates, coordination contracts, event-conditioned verifier ensemble and selective intervention gate" loading="lazy">
         <span class="zoom-hint">Click to zoom</span>
       </div>
       <figcaption>
@@ -349,7 +355,7 @@
 
 <!-- ═════════════ CITATION ═════════════ -->
 <section id="bibtex" class="section">
-  <div class="wrap narrow">
+  <div class="wrap">
     <div class="head" data-reveal><p class="kicker">Citation</p><h2>BibTeX</h2></div>
     <div class="bib" data-reveal><button type="button" id="bibCopy">Copy</button><pre id="bibText">@inproceedings{anonymous2027cowam,
   title     = {CoWAM: Coordination Contracts for Selective Policy Intervention with WAMs},
@@ -371,7 +377,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
   <div class="lightbox-inner">
-    <img id="lightboxImg" src="" alt="">
+    <a id="fullFigure" target="_blank" rel="noopener" aria-label="Open full-resolution figure in new tab"><img id="lightboxImg" alt=""></a>
     <p class="lightbox-cap" id="lightboxCap"></p>
   </div>
 </div>
